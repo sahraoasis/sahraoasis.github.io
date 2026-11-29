@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>واحة الرمال</title></head>
+<body style="margin:0;background:#2b1d0e;color:#f3d9a4;font:20px sans-serif;text-align:center;padding-top:30vh">
+<div id="m">جاري التحميل...</div>
+<script>
+(async function(){
+  try{
+    var s='';
+    for(var i=0;i<28;i++){
+      var r=await fetch('v/p'+String(i).padStart(2,'0')+'.txt');
+      if(!r.ok) throw new Error('part '+i);
+      s+=(await r.text()).replace(/\s+/g,'');
+      document.getElementById('m').textContent='جاري التحميل... '+Math.round((i+1)*100/28)+'%';
+    }
+    var bin=atob(s),b=new Uint8Array(bin.length);
+    for(var j=0;j<bin.length;j++)b[j]=bin.charCodeAt(j);
+    var ds=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html=new TextDecoder().decode(new Uint8Array(await new Response(ds).arrayBuffer()));
+    document.open();document.write(html);document.close();
+  }catch(e){document.getElementById('m').textContent='تعذر التحميل، حدّث الصفحة ('+e.message+')';}
+})();
+</script></body></html>
