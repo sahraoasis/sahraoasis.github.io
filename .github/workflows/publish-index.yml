@@ -1,1 +1,0 @@
-{"name":"pub","on":{"push":{"branches":["main"]}},"permissions":{"contents":"write"},"jobs":{"p":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"rm -f index.html;git mv 3-index.html index.html;git rm -q .github/workflows/publish-index.yml;git add -A;git -c user.name=gh -c user.email=gh@x commit -m publish075;git push"}]}}}
